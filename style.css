@@ -1,0 +1,93 @@
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #fff5e6;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #e76f00;
+    font-size: 36px;
+}
+
+.players {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 25px;
+}
+
+.players strong {
+    color: #e76f00;
+    font-size: 22px;
+}
+
+h2 {
+    color: #e76f00;
+    font-size: 25px;
+    text-align: center;
+}
+
+.game-container {
+    margin: 25px auto;
+    width: 450px;
+}
+
+#message {
+    color: #333;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+#game-board {
+    background-color: #167D83;
+    padding: 12px;
+    border-radius: 12px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(6, 75px);
+    gap: 8px;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cell {
+    background-color: white;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 38px;
+    cursor: pointer;
+}
+
+.cell:hover {
+    background-color: #e8f5e9;
+}
+
+#restart {
+    margin-top: 20px;
+    padding: 12px 30px;
+
+    background-color: #e76f00;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#restart:hover {
+    background-color: #c65d00;
+}
