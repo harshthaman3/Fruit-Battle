@@ -1,37 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Juicy Connect</title>
-
+    <title>Juicy Connect - Fruit Battle</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-
 <body>
+    <main class="page">
+        <header class="page-header">
+            <h1>🍇 Fruit Battle 🥭</h1>
+            <div class="players" aria-label="Players">
+                <span>Player 1 🍇</span>
+                <strong>VS</strong>
+                <span>Player 2 🥭</span>
+            </div>
+            <h2>Connect Three to Win! 🏆</h2>
+            <p class="instructions">Choose a column to drop your fruit. Connect three fruits in a row to win!</p>
+        </header>
 
-    <h1>🍇 Fruit Battel 🥭</h1>
-
-    <div class="players">
-        <span>Player 1 🍇</span>
-        <strong>VS</strong>
-        <span>Player 2 🥭</span>
-    </div>
-
-    <h2>Connect Three to Win! &#127942;</h2>
-
-    <div class="game-container">
-
-        <h3 id="message">Player 1's Turn 🍇</h3>
-
-        <div id="game-board"></div>
-
-        <button id="restart">Restart Game</button>
-
-    </div>
-
+        <section class="game-container" aria-label="Connect Three game">
+            <h3 id="message" aria-live="polite">Player 1's Turn 🍇</h3>
+            <div id="game-board" aria-label="Game board with 3 columns and 6 rows"></div>
+            <button id="restart" type="button">Restart Game</button>
+        </section>
+    </main>
 </body>
 </html>

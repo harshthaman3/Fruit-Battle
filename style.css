@@ -1,93 +1,161 @@
+/* CSS variables for easy design changes */
+:root {
+    --main-color: #e76f00;
+    --board-color: #6A3D8F;
+    --background-color: #fff5e6;
+    --cell-color: #ffffff;
+    --text-color: #333333;
+    --board-gap: 8px;
+    --cell-size: clamp(45px, 14vw, 85px);
+}
+
+/* Basic page styling */
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: Arial, sans-serif;
     text-align: center;
-    background-color: #fff5e6;
+    background-color: var(--background-color);
     margin: 0;
     padding: 20px;
 }
 
+/* Main heading */
 h1 {
-    color: #e76f00;
-    font-size: 36px;
+    color: var(--main-color);
+    font-size: clamp(28px, 5vw, 40px);
+    margin-bottom: 15px;
 }
 
+/* Player information */
 .players {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 40px;
-    font-size: 20px;
+    gap: 25px;
+    flex-wrap: wrap;
+    font-size: clamp(16px, 3vw, 21px);
     font-weight: bold;
-    margin: 25px;
+    margin: 20px;
 }
 
 .players strong {
-    color: #e76f00;
+    color: var(--main-color);
     font-size: 22px;
 }
 
+/* Game heading */
 h2 {
-    color: #e76f00;
-    font-size: 25px;
-    text-align: center;
+    color: var(--main-color);
+    font-size: clamp(20px, 4vw, 26px);
 }
 
+/* Game area */
 .game-container {
     margin: 25px auto;
-    width: 450px;
+    width: min(100%, 420px);
 }
 
+/* Player turn message */
 #message {
-    color: #333;
+    color: var(--text-color);
     font-size: 21px;
     margin-bottom: 20px;
 }
 
+/* Game board with 3 columns and 6 rows */
 #game-board {
-    background-color: #167D83;
+    background-color:#167D83;
     padding: 12px;
     border-radius: 12px;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(6, 75px);
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(6, var(--cell-size));
+    gap: var(--board-gap);
 
     width: 100%;
-    box-sizing: border-box;
 }
 
+/* Individual game cells */
 .cell {
-    background-color: white;
+    background-color: var(--cell-color);
     border-radius: 50%;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
-    font-size: 38px;
+    position: relative;
+    font-size: clamp(25px, 7vw, 42px);
     cursor: pointer;
 }
 
+/* Highlight cells when the mouse moves over them */
 .cell:hover {
     background-color: #e8f5e9;
 }
 
+/* Fruit inside a cell */
+.fruit {
+    display: inline-block;
+    line-height: 1;
+}
+
+/* Falling animation */
+.fruit.falling {
+    animation: drop-fruit 0.45s ease-in;
+}
+
+/* Fruit falls from the top of the board */
+@keyframes drop-fruit {
+    from {
+        transform: translateY(var(--drop-distance));
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Restart button */
 #restart {
     margin-top: 20px;
     padding: 12px 30px;
-
-    background-color: #e76f00;
+    background-color: var(--main-color);
     color: white;
-
     border: none;
     border-radius: 8px;
-
     font-size: 16px;
     cursor: pointer;
 }
 
+/* Button hover effect */
 #restart:hover {
     background-color: #c65d00;
+}
+
+/* Smaller screen adjustments */
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .players {
+        gap: 12px;
+        margin: 15px 5px;
+    }
+
+    .game-container {
+        width: 100%;
+    }
+
+    #game-board {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    #message {
+        font-size: 18px;
+    }
 }
