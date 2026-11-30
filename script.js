@@ -1,5 +1,4 @@
-
-const rows = 6;
+git push -u origin mainconst rows = 6;
 const columns = 3;
 
 let board = [];
@@ -14,8 +13,6 @@ const fruits = {
     1: "🍇",
     2: "🥭"
 };
-
-// Create the game board
 function createBoard() {
 
     board = [];
@@ -31,8 +28,6 @@ function createBoard() {
 
     drawBoard();
 }
-
-// Display the board
 function drawBoard() {
 
     gameBoard.innerHTML = "";
@@ -53,9 +48,6 @@ function drawBoard() {
             gameBoard.appendChild(cell);
         }
     }
-}
-
-// Drop a fruit into a column
 function dropFruit(col) {
 
     if (gameOver) {
@@ -95,9 +87,6 @@ function dropFruit(col) {
             return;
         }
     }
-}
-
-// Check for three matching fruits
 function checkWinner(row, col) {
 
     const directions = [
@@ -113,8 +102,6 @@ function checkWinner(row, col) {
 
         let rowChange = direction[0];
         let colChange = direction[1];
-
-        // Check in one direction
         for (let i = 1; i < 3; i++) {
 
             let r = row + rowChange * i;
@@ -130,8 +117,6 @@ function checkWinner(row, col) {
 
             count++;
         }
-
-        // Check in the opposite direction
         for (let i = 1; i < 3; i++) {
 
             let r = row - rowChange * i;
@@ -155,8 +140,6 @@ function checkWinner(row, col) {
 
     return false;
 }
-
-// Check if the board is full
 function checkDraw() {
 
     for (let row = 0; row < rows; row++) {
@@ -171,8 +154,6 @@ function checkDraw() {
 
     return true;
 }
-
-// Click on a cell to select its column
 gameBoard.addEventListener("click", function(event) {
 
     const cell = event.target.closest(".cell");
@@ -184,8 +165,6 @@ gameBoard.addEventListener("click", function(event) {
         dropFruit(col);
     }
 });
-
-// Restart the game
 restartButton.addEventListener("click", function() {
 
     currentPlayer = 1;
@@ -195,6 +174,4 @@ restartButton.addEventListener("click", function() {
 
     createBoard();
 });
-
-// Start the game
 createBoard();
